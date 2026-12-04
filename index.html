@@ -212,11 +212,11 @@
         background-color: #283548;
       }
 
-      /* Stage 2/3 Top Bar: Today's Work Rules + Customer Time Limit */
+      /* Stage 2/3 Top Bar: Today's Work Rules + Customer Time Limit + Stress Gauge */
       .top-shift-strip {
         grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: 1.48fr 0.72fr;
+        grid-template-columns: 1.32fr 0.64fr 0.64fr;
         gap: 10px;
         align-items: stretch;
       }
@@ -352,6 +352,89 @@
         background-color: var(--accent-reject);
       }
 
+      /* Stress Gauge Panel */
+      .stress-panel {
+        background-color: var(--bg-store);
+        border: 2px solid var(--border-bright);
+        padding: 8px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 5px;
+      }
+
+      .stress-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .stress-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .stress-status-text {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--accent-approve);
+      }
+
+      .stress-panel.warn .stress-status-text {
+        color: var(--accent-wage);
+      }
+
+      .stress-panel.danger .stress-status-text {
+        color: var(--accent-reject);
+      }
+
+      .stress-value-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .stress-percent {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        color: var(--text-main);
+      }
+
+      .stress-panel.warn .stress-percent {
+        color: var(--accent-wage);
+      }
+
+      .stress-panel.danger .stress-percent {
+        color: #fca5a5;
+      }
+
+      .stress-track {
+        width: 100%;
+        height: 8px;
+        background-color: var(--surface-dark-card);
+        border: 1px solid var(--border-line);
+        overflow: hidden;
+      }
+
+      .stress-fill {
+        width: 100%;
+        height: 100%;
+        background-color: var(--accent-approve);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.25s ease, background-color 0.2s ease;
+      }
+
+      .stress-panel.warn .stress-fill {
+        background-color: var(--accent-wage);
+      }
+
+      .stress-panel.danger .stress-fill {
+        background-color: var(--accent-reject);
+      }
+
       /* Main 2-Column Counter & Documents Workspace */
       .workspace {
         display: grid;
@@ -400,7 +483,7 @@
       /* Visual Slot (IMG or Dark Fallback Card) */
       .asset-stage-frame {
         position: relative;
-        height: 118px;
+        height: 98px;
         flex-shrink: 0;
         background-color: var(--surface-dark-card);
         border: 2px solid var(--border-bright);
@@ -581,6 +664,98 @@
         border: 2px solid #bae6fd;
         white-space: nowrap;
         flex-shrink: 0;
+      }
+
+      /* Counter Recovery Items */
+      .counter-items-bar {
+        background-color: #0b1120;
+        border: 2px solid var(--border-line);
+        padding: 7px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .counter-items-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+
+      .counter-items-title {
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+
+      .counter-items-notice {
+        color: var(--accent-info);
+        font-weight: 700;
+      }
+
+      .counter-items-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .btn-item {
+        min-height: 38px;
+        padding: 5px 10px;
+        background-color: var(--surface-desk);
+        border: 2px solid var(--border-bright);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        text-align: left;
+        transition: transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn-item:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background-color: #263449;
+      }
+
+      .btn-item:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-item-bacchus:not(:disabled) {
+        border-color: #eab308;
+      }
+
+      .btn-item-coffee:not(:disabled) {
+        border-color: #38bdf8;
+      }
+
+      .btn-item-name {
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        color: var(--text-main);
+        white-space: nowrap;
+      }
+
+      .btn-item-effect {
+        font-size: 0.74rem;
+        color: #cbd5e1;
+      }
+
+      .btn-item-count {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--accent-wage);
+        white-space: nowrap;
+      }
+
+      .btn-item-coffee .btn-item-count {
+        color: var(--accent-info);
       }
 
       /* Decision Buttons */
@@ -919,6 +1094,10 @@
         color: #e0f2fe;
       }
 
+      .result-screen h2.fired-heading {
+        color: #fca5a5;
+      }
+
       .grade-banner {
         background-color: #090e1a;
         border: 2px solid var(--accent-wage);
@@ -928,10 +1107,19 @@
         gap: 4px;
       }
 
+      .grade-banner.fired {
+        border-color: var(--accent-reject);
+        background-color: rgba(239, 68, 68, 0.1);
+      }
+
       .grade-title {
         font-family: var(--font-display);
         font-size: 1.3rem;
         color: var(--accent-wage);
+      }
+
+      .grade-banner.fired .grade-title {
+        color: #fca5a5;
       }
 
       .grade-desc {
@@ -1057,6 +1245,20 @@
               <div class="timer-fill" id="timer-fill"></div>
             </div>
           </div>
+
+          <div class="stress-panel" id="stress-panel">
+            <div class="stress-top">
+              <span class="stress-label">알바생 피로도</span>
+              <span class="stress-status-text" id="stress-status-text">안정</span>
+            </div>
+            <div class="stress-value-row">
+              <span class="stress-percent tabular" id="stress-percent">0%</span>
+              <span class="rules-date-text">100% 도달 시 해고</span>
+            </div>
+            <div class="stress-track" aria-hidden="true">
+              <div class="stress-fill" id="stress-fill"></div>
+            </div>
+          </div>
         </section>
 
         <!-- Left: Customer Image Slot + Info + Controls -->
@@ -1094,6 +1296,29 @@
                 <p class="feedback-reason" id="feedback-reason"></p>
                 <button type="button" class="btn-next" id="btn-next">다음 손님</button>
               </div>
+            </div>
+          </div>
+
+          <div class="counter-items-bar" aria-label="카운터 회복 아이템">
+            <div class="counter-items-head">
+              <span class="counter-items-title">카운터 회복 아이템</span>
+              <span class="counter-items-notice" id="item-notice">위기 시 클릭해 사용</span>
+            </div>
+            <div class="counter-items-grid">
+              <button type="button" class="btn-item btn-item-bacchus" id="btn-item-bacchus">
+                <div>
+                  <div class="btn-item-name">박카스</div>
+                  <div class="btn-item-effect">피로도 -25%</div>
+                </div>
+                <span class="btn-item-count tabular" id="count-bacchus">2회</span>
+              </button>
+              <button type="button" class="btn-item btn-item-coffee" id="btn-item-coffee">
+                <div>
+                  <div class="btn-item-name">커피</div>
+                  <div class="btn-item-effect">제한시간 +15초</div>
+                </div>
+                <span class="btn-item-count tabular" id="count-coffee">2회</span>
+              </button>
             </div>
           </div>
 
@@ -1610,6 +1835,11 @@
         const PENALTY = 2000;
         const TIME_LIMIT_SEC = 30;
         const SHIFT_HOURS = 4;
+        const MAX_STRESS = 100;
+        const STRESS_WRONG = 25;
+        const BACCHUS_HEAL = 25;
+        const COFFEE_EXTEND_SEC = 15;
+        const INITIAL_ITEMS = { bacchus: 2, coffee: 2 };
 
         // Day 1~3 Rules (each day adds +1 new rule)
         const DAY_RULES = {
@@ -2008,6 +2238,15 @@
             this.tone(659.25, 0.09, 'square', 0.09, 0.06);
             this.tone(1046.5, 0.2, 'square', 0.18, 0.07);
           },
+          recover() {
+            this.tone(587.33, 0.08, 'triangle', 0, 0.07);
+            this.tone(880, 0.14, 'triangle', 0.07, 0.07);
+          },
+          fired() {
+            this.tone(196, 0.16, 'sawtooth', 0, 0.08);
+            this.tone(146.83, 0.18, 'sawtooth', 0.15, 0.08);
+            this.tone(110, 0.32, 'sawtooth', 0.31, 0.09);
+          },
         };
 
         const state = {
@@ -2022,7 +2261,12 @@
           dayHistory: [],
           allHistory: [],
           timeLeft: TIME_LIMIT_SEC,
+          maxTimeForCustomer: TIME_LIMIT_SEC,
           timerId: null,
+          stress: 0,
+          fired: false,
+          items: { bacchus: INITIAL_ITEMS.bacchus, coffee: INITIAL_ITEMS.coffee },
+          coffeeUsedThisCustomer: false,
         };
 
         const el = {
@@ -2041,6 +2285,17 @@
           timerStatusText: document.getElementById('timer-status-text'),
           timerSeconds: document.getElementById('timer-seconds'),
           timerFill: document.getElementById('timer-fill'),
+
+          stressPanel: document.getElementById('stress-panel'),
+          stressStatusText: document.getElementById('stress-status-text'),
+          stressPercent: document.getElementById('stress-percent'),
+          stressFill: document.getElementById('stress-fill'),
+
+          itemNotice: document.getElementById('item-notice'),
+          btnItemBacchus: document.getElementById('btn-item-bacchus'),
+          btnItemCoffee: document.getElementById('btn-item-coffee'),
+          countBacchus: document.getElementById('count-bacchus'),
+          countCoffee: document.getElementById('count-coffee'),
 
           customerCounter: document.getElementById('customer-counter'),
           assetStageFrame: document.getElementById('asset-stage-frame'),
@@ -2198,6 +2453,72 @@
           }
         }
 
+        function updateStressUI() {
+          el.stressPercent.textContent = `${state.stress}%`;
+          const ratio = Math.min(1, Math.max(0, state.stress / MAX_STRESS));
+          el.stressFill.style.transform = `scaleX(${ratio})`;
+
+          el.stressPanel.classList.remove('warn', 'danger');
+          if (state.stress >= MAX_STRESS) {
+            el.stressPanel.classList.add('danger');
+            el.stressStatusText.textContent = '한계 초과 (해고)';
+          } else if (state.stress >= 75) {
+            el.stressPanel.classList.add('danger');
+            el.stressStatusText.textContent = '위험';
+          } else if (state.stress >= 50) {
+            el.stressPanel.classList.add('warn');
+            el.stressStatusText.textContent = '주의';
+          } else {
+            el.stressStatusText.textContent = '안정';
+          }
+        }
+
+        function updateItemsUI(noticeText) {
+          el.countBacchus.textContent = `${state.items.bacchus}회`;
+          el.countCoffee.textContent = `${state.items.coffee}회`;
+
+          el.btnItemBacchus.disabled =
+            state.fired || state.items.bacchus <= 0 || state.stress <= 0;
+          el.btnItemCoffee.disabled =
+            state.fired ||
+            state.judged ||
+            state.items.coffee <= 0 ||
+            state.coffeeUsedThisCustomer;
+
+          if (typeof noticeText === 'string') {
+            el.itemNotice.textContent = noticeText;
+          }
+        }
+
+        function useBacchus() {
+          if (state.fired || state.items.bacchus <= 0 || state.stress <= 0) return;
+          state.items.bacchus -= 1;
+          const prev = state.stress;
+          state.stress = Math.max(0, state.stress - BACCHUS_HEAL);
+          const healed = prev - state.stress;
+          SoundFX.recover();
+          updateStressUI();
+          updateItemsUI(`박카스 복용! 피로도 -${healed}%`);
+        }
+
+        function useCoffee() {
+          if (
+            state.fired ||
+            state.judged ||
+            state.items.coffee <= 0 ||
+            state.coffeeUsedThisCustomer
+          ) {
+            return;
+          }
+          state.items.coffee -= 1;
+          state.coffeeUsedThisCustomer = true;
+          state.timeLeft += COFFEE_EXTEND_SEC;
+          state.maxTimeForCustomer = Math.max(state.maxTimeForCustomer, state.timeLeft);
+          SoundFX.recover();
+          updateTimerUI();
+          updateItemsUI(`커피 섭취! 제한시간 +${COFFEE_EXTEND_SEC}초`);
+        }
+
         // Countdown Timer
         function stopTimer() {
           if (state.timerId !== null) {
@@ -2208,7 +2529,8 @@
 
         function updateTimerUI() {
           el.timerSeconds.textContent = `${state.timeLeft}초`;
-          const ratio = Math.max(0, state.timeLeft / TIME_LIMIT_SEC);
+          const denom = state.maxTimeForCustomer || TIME_LIMIT_SEC;
+          const ratio = Math.min(1, Math.max(0, state.timeLeft / denom));
           el.timerFill.style.transform = `scaleX(${ratio})`;
 
           el.timerPanel.classList.remove('warn', 'danger');
@@ -2229,6 +2551,7 @@
         function startTimer() {
           stopTimer();
           state.timeLeft = TIME_LIMIT_SEC;
+          state.maxTimeForCustomer = TIME_LIMIT_SEC;
           updateTimerUI();
 
           state.timerId = setInterval(() => {
@@ -2258,8 +2581,11 @@
         function renderCustomer() {
           const c = state.dayCustomers[state.index];
           state.judged = false;
+          state.coffeeUsedThisCustomer = false;
           closeModal();
           updateHud();
+          updateStressUI();
+          updateItemsUI('위기 시 클릭해 사용');
 
           el.viewPlay.classList.remove('hidden');
           el.viewResult.classList.add('hidden');
@@ -2369,6 +2695,7 @@
           el.btnReject.disabled = false;
 
           startTimer();
+          updateItemsUI();
         }
 
         function applyResult(isCorrect, choiceLabel, reasonText) {
@@ -2385,7 +2712,12 @@
             state.wage = Math.max(MIN_WAGE, state.wage - WAGE_DOWN);
             state.dayPenalty += PENALTY;
             state.penalty += PENALTY;
-            deltaText = `시급 -${formatWon(WAGE_DOWN)} · 벌금 -${formatWon(PENALTY)}`;
+            state.stress = Math.min(MAX_STRESS, state.stress + STRESS_WRONG);
+            deltaText = `시급 -${formatWon(WAGE_DOWN)} · 벌금 -${formatWon(PENALTY)} · 피로도 +${STRESS_WRONG}%`;
+          }
+
+          if (state.stress >= MAX_STRESS) {
+            state.fired = true;
           }
 
           const c = state.dayCustomers[state.index];
@@ -2400,32 +2732,42 @@
           state.allHistory.push(entry);
 
           updateHud();
+          updateStressUI();
+          updateItemsUI(state.fired ? '피로도 100% 도달! 해고 처리됩니다' : undefined);
           el.btnApprove.disabled = true;
           el.btnReject.disabled = true;
 
           el.feedbackBox.classList.remove('hidden', 'correct', 'wrong');
           el.feedbackBox.classList.add(isCorrect ? 'correct' : 'wrong');
-          el.feedbackStatus.textContent = isCorrect ? '정답입니다' : '오답입니다';
+          el.feedbackStatus.textContent = isCorrect
+            ? '정답입니다'
+            : state.fired
+              ? '오답입니다 · 피로도 100% 한계 도달'
+              : '오답입니다';
           el.feedbackDelta.textContent = deltaText;
           el.feedbackReason.textContent = reasonText;
 
-          const isLastOfDay = state.index >= state.dayCustomers.length - 1;
-          if (isLastOfDay) {
-            el.btnNext.textContent = state.day < 3 ? `Day ${state.day} 정산하기` : '최종 정산 보기';
+          if (state.fired) {
+            el.btnNext.textContent = '해고 통지서 확인';
           } else {
-            el.btnNext.textContent = '다음 손님';
+            const isLastOfDay = state.index >= state.dayCustomers.length - 1;
+            if (isLastOfDay) {
+              el.btnNext.textContent = state.day < 3 ? `Day ${state.day} 정산하기` : '최종 정산 보기';
+            } else {
+              el.btnNext.textContent = '다음 손님';
+            }
           }
         }
 
         function handleDecision(approved) {
-          if (state.judged) return;
+          if (state.judged || state.fired) return;
           const c = state.dayCustomers[state.index];
           const isCorrect = approved === c.isValid;
           applyResult(isCorrect, approved ? '승인' : '거절', c.reason);
         }
 
         function handleTimeout() {
-          if (state.judged) return;
+          if (state.judged || state.fired) return;
           const c = state.dayCustomers[state.index];
           applyResult(
             false,
@@ -2436,6 +2778,10 @@
 
         function goNext() {
           if (!state.judged) return;
+          if (state.fired) {
+            showGameOverResult();
+            return;
+          }
           if (state.index < state.dayCustomers.length - 1) {
             state.index += 1;
             renderCustomer();
@@ -2444,10 +2790,77 @@
           }
         }
 
+        function showGameOverResult() {
+          stopTimer();
+          closeModal();
+          SoundFX.fired();
+
+          const grossShiftPay = state.wage * SHIFT_HOURS;
+          const netShiftPay = Math.max(0, grossShiftPay - state.dayPenalty);
+          const totalWithCurrent = state.totalPay + netShiftPay;
+
+          el.viewPlay.classList.add('hidden');
+          el.viewResult.classList.remove('hidden');
+
+          const totalCorrect = state.allHistory.filter((h) => h.isCorrect).length;
+
+          el.resultHeading.textContent = 'GAME OVER · 피로도 100% 해고';
+          el.resultHeading.classList.add('fired-heading');
+          el.nextRuleBox.classList.add('hidden');
+          el.gradeBanner.classList.remove('hidden');
+          el.gradeBanner.classList.add('fired');
+          el.gradeTitle.textContent = `해고 통지 · Day ${state.day} 근무 중단`;
+          el.gradeDesc.textContent =
+            '피로도가 100%에 도달하여 점장님에게 해고 통보를 받았습니다. 다음 도전에서는 박카스와 커피를 적절히 사용해 보세요.';
+
+          el.resultSummary.innerHTML = `
+            <div class="summary-row">
+              <span>도달 일차 · 응대 손님</span>
+              <strong class="tabular">Day ${state.day} · ${state.allHistory.length}명 (정답 ${totalCorrect}명)</strong>
+            </div>
+            <div class="summary-row">
+              <span>최종 피로도 상태</span>
+              <strong class="tabular" style="color:#b91c1c;">100% (해고)</strong>
+            </div>
+            <div class="summary-row">
+              <span>중단 시점 시급</span>
+              <strong class="tabular">${formatWon(state.wage)}</strong>
+            </div>
+            <div class="summary-row" style="color:#b91c1c;">
+              <span>누적 벌금</span>
+              <strong class="tabular">-${formatWon(state.penalty)}</strong>
+            </div>
+            <div class="summary-row">
+              <span>중단 전 임시 정산 급여</span>
+              <strong class="tabular">${formatWon(totalWithCurrent)}</strong>
+            </div>
+          `;
+
+          el.resultHistory.innerHTML = state.allHistory
+            .map(
+              (item) => `
+              <div class="history-row">
+                <div>
+                  <strong style="color:${item.isCorrect ? '#6ee7b7' : '#fca5a5'}">
+                    [${item.isCorrect ? '정답' : '오답'}]
+                  </strong>
+                  Day ${item.day} · ${item.name} · 선택: ${item.choiceLabel}
+                </div>
+                <div style="color:#94a3b8">${item.reason}</div>
+              </div>
+            `
+            )
+            .join('');
+
+          el.btnRestart.textContent = 'Day 1부터 다시 시작';
+        }
+
         function showDayOrFinalResult() {
           stopTimer();
           closeModal();
           SoundFX.dayClear();
+          el.resultHeading.classList.remove('fired-heading');
+          el.gradeBanner.classList.remove('fired');
 
           const grossShiftPay = state.wage * SHIFT_HOURS;
           const netShiftPay = Math.max(0, grossShiftPay - state.dayPenalty);
@@ -2571,12 +2984,18 @@
         function restartGame() {
           stopTimer();
           closeModal();
+          el.resultHeading.classList.remove('fired-heading');
+          el.gradeBanner.classList.remove('fired');
           state.wage = START_WAGE;
           state.penalty = 0;
           state.dayPenalty = 0;
           state.totalPay = 0;
           state.judged = false;
           state.allHistory = [];
+          state.stress = 0;
+          state.fired = false;
+          state.items = { bacchus: INITIAL_ITEMS.bacchus, coffee: INITIAL_ITEMS.coffee };
+          state.coffeeUsedThisCustomer = false;
           startDay(1);
         }
 
@@ -2706,8 +3125,10 @@
         el.btnApprove.addEventListener('click', () => handleDecision(true));
         el.btnReject.addEventListener('click', () => handleDecision(false));
         el.btnNext.addEventListener('click', goNext);
+        el.btnItemBacchus.addEventListener('click', useBacchus);
+        el.btnItemCoffee.addEventListener('click', useCoffee);
         el.btnRestart.addEventListener('click', () => {
-          if (state.day < 3) {
+          if (!state.fired && state.day < 3) {
             startDay(state.day + 1);
           } else {
             restartGame();
