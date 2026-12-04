@@ -1,0 +1,6 @@
+{
+  "name": "24시 별빛편의점 — 심야 진상 손님",
+  "description": "서류와 인상착의의 모순을 찾아 심야 편의점 진상 손님을 판정하는 레트로 도트 웹 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
